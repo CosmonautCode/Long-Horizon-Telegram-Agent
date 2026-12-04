@@ -1,0 +1,5 @@
+ALTER TABLE turns ADD COLUMN reasoning_text TEXT;
+ALTER TABLE turns ADD COLUMN provider TEXT;
+ALTER TABLE turns ADD COLUMN model TEXT;
+ALTER TABLE turns ADD COLUMN first_token_ms INTEGER;
+ALTER TABLE turns ADD COLUMN request_id TEXT;

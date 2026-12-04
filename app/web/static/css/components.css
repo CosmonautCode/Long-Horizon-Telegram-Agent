@@ -1,0 +1,98 @@
+/* Reusable components: cards, chips, buttons, forms, tables, tabs, toasts, dialogs. */
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; min-width: 0; }
+.card h2 { display: flex; align-items: center; gap: 8px; }
+.tile .value { font-size: 22px; font-weight: 700; }
+.tile .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.delta-up { color: var(--ok); } .delta-down { color: var(--bad); }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px;
+  background: var(--panel-2); border: 1px solid var(--line); font-size: 12px; white-space: nowrap; }
+.chip.ok { color: var(--ok); } .chip.warn { color: var(--warn); } .chip.bad { color: var(--bad); }
+.chip.info { color: var(--info); } .chip.accent { color: var(--accent); }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: var(--panel-2); color: var(--muted); }
+button, .btn { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel-2); color: var(--text); cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger { color: var(--bad); border-color: var(--bad); background: transparent; }
+button.small { padding: 3px 8px; font-size: 12px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.kill { font-weight: 600; }
+.kill.on { background: var(--bad); color: #fff; border-color: var(--bad); }
+input, select, textarea { font: inherit; color: var(--text); background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+textarea { width: 100%; resize: vertical; }
+textarea.code { font-family: var(--mono); font-size: 12.5px; min-height: 180px; }
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+label.field input, label.field select { color: var(--text); }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; color: var(--muted); font-weight: 600; }
+tr.clickable { cursor: pointer; } tr.clickable:hover { background: var(--panel-2); }
+.table-wrap { overflow-x: auto; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 10px; flex-wrap: wrap; }
+.tabs button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; }
+.tabs button.active { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.toasts { position: fixed; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 20; }
+.toast { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--info);
+  padding: 8px 12px; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.15); max-width: 420px; }
+.toast.bad { border-left-color: var(--bad); } .toast.ok { border-left-color: var(--ok); }
+dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text);
+  max-width: min(1100px, 94vw); width: 100%; overflow-x: hidden; }
+dialog .grid > * { min-width: 0; }
+dialog::backdrop { background: rgba(0,0,0,.4); }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.live-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+.live-dot.on { background: var(--ok); } .live-dot.off { background: var(--bad); }
+.empty { color: var(--muted); padding: 24px; text-align: center; }
+.chart-box { position: relative; height: 240px; }
+.heatmap { display: grid; grid-template-columns: 40px repeat(24, 1fr); gap: 2px; font-size: 10px; }
+.heatmap div { aspect-ratio: 1; border-radius: 3px; }
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12.5px;
+  background: var(--panel-2); padding: 10px; border-radius: 8px; max-height: 420px; overflow: auto; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; }
+.kv dd { overflow-wrap: anywhere; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; }
+mark { background: var(--bot); color: inherit; padding: 0 2px; border-radius: 3px; }
+
+/* Outbox (plan 07): Overview card and chat drawer tab. */
+.outbox-item { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 6px; }
+.outbox-item textarea { width: 100%; resize: vertical; }
+.inbox-limits { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 8px 0; }
+.inbox-limit { display: grid; gap: 4px; max-width: 260px; }
+.inbox-limit input { width: 8em; }
+
+/* Tools page: compact tables per area. */
+.tool-area h2 { margin-bottom: 2px; }
+.tool-area > .muted { margin-top: 0; }
+.tool-table td, .tool-table th { vertical-align: middle; }
+.tool-table .tool-tick { text-align: center; width: 1%; white-space: nowrap; }
+.tool-table tr.tool-off td:first-child .mono { color: var(--muted); text-decoration: line-through; }
+.tool-table tr.tool-edit-row > td { background: var(--panel-2); padding: 12px; }
+.tool-editor { display: grid; gap: 10px; }
+
+/* Same fixed columns in every area's table, so the tables line up down the page. */
+.tool-table { width: 100%; table-layout: fixed; }
+.tool-table col.col-name { width: auto; }
+.tool-table col.col-tick { width: 120px; }
+.tool-table col.col-num { width: 80px; }
+.tool-table col.col-when { width: 120px; }
+.tool-table col.col-edit { width: 90px; }
+.tool-table th { white-space: normal; line-height: 1.25; }
+.tool-table td:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-table .tool-tick { width: auto; white-space: normal; }
+.tool-table td:nth-child(4), .tool-table td:nth-child(5), .tool-table th:nth-child(4), .tool-table th:nth-child(5) { text-align: right; }
+.tool-table td:last-child { text-align: right; }
+.tool-table tr.tool-edit-row > td { white-space: normal; overflow: visible; text-align: left; }
+@media (max-width: 800px) {
+  .tool-table col.col-tick { width: 80px; } .tool-table col.col-when, .tool-table col.col-num { width: 64px; }
+}
+
+/* Sticker shelf: one fold-out table per pack. */
+.sticker-pack { border-top: 1px solid var(--line); padding: 8px 0; }
+.sticker-pack summary { cursor: pointer; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sticker-pack > .row { margin: 8px 0; }
+.sticker-table { width: 100%; table-layout: fixed; }
+.sticker-table col.col-emoji { width: 70px; } .sticker-table col.col-on { width: 90px; } .sticker-table col.col-seen { width: 90px; }
+.sticker-table td.sticker-emoji { font-size: 20px; text-align: center; }
+.sticker-table input:not([type]) { width: 100%; }

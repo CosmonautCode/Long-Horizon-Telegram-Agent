@@ -1,0 +1,63 @@
+[project]
+name = "long-horizon-telegram-agent"
+version = "0.1.0"
+description = "Long Horizon Telegram Agent: a Telegram agent with long-horizon memory, and the Savana Control Desk panel."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "diskcache==5.6.3",
+    "jinja2==3.1.6",
+    "markdown-it-py==4.0.0",
+    "markupsafe==3.0.3",
+    "mdurl==0.1.2",
+    "numpy>=1.26,<3",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "pygments==2.19.2",
+    "rich==14.3.2",
+    "typing-extensions==4.15.0",
+    "python-telegram-bot",
+    "pydantic-ai-slim[openai]==2.71.0",
+    "transformers>=4.44",
+    "torch>=2.4",
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.32.0",
+    "tzdata>=2026.6",
+    "httpx>=0.28.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "httpx==0.28.0",
+    "pytest-asyncio==0.24.0",
+    "ruff>=0.8",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Path",
+    "fastapi.Body",
+]

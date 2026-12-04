@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block page %}
+<div class="chats-layout" id="layout">
+  <section class="pane" aria-label="Chats">
+    <div class="pane-head">
+      <input id="chat-q" type="search" placeholder="Search title, @username or id  ( / )">
+      <div class="row">
+        <select id="f-type"><option value="">all types</option><option>private</option><option>group</option><option>supergroup</option></select>
+        <select id="f-mode"><option value="">all modes</option><option>active</option><option>paused</option><option>manual</option><option>stopped</option></select>
+      </div>
+      <div class="row">
+        <select id="f-tag"><option value="">any tag</option></select>
+        <label class="muted"><input type="checkbox" id="f-unread"> unread</label>
+        <label class="muted"><input type="checkbox" id="f-prompt"> custom prompt</label>
+        <select id="f-archived"><option value="no">active</option><option value="yes">archived</option><option value="all">all</option></select>
+      </div>
+    </div>
+    <div class="pane-body" id="chat-list"><p class="empty">Loading…</p></div>
+  </section>
+  <section class="pane" aria-label="Conversation">
+    <div class="pane-head"><div class="row"><strong class="grow" id="chat-title">Select a chat</strong><span id="chat-badges" class="row"></span></div></div>
+    <div class="pane-body" id="transcript-wrap"><div class="transcript" id="transcript"><p class="empty">Pick a chat on the left. Keys: j / k move, e writes, s stops.</p></div></div>
+    <div class="composer" id="composer" hidden></div>
+  </section>
+  <aside class="pane drawer" id="drawer" aria-label="Chat controls" hidden><div class="pane-body" id="drawer-body"></div></aside>
+</div>
+{% endblock %}

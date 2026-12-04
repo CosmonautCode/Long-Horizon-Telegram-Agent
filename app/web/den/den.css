@@ -1,0 +1,99 @@
+/* Yeena's den as a Telegram Mini App. Phone first, one column.
+   The savanna header and Yeena's speech bubble keep their own colours; everything else follows
+   Telegram's theme (light or dark) through the --tg-theme-* variables, with fallbacks. */
+
+:root {
+  --bg: var(--tg-theme-bg-color, #f6f1e6);
+  --text: var(--tg-theme-text-color, #2a2116);
+  --hint: var(--tg-theme-hint-color, #7a6a55);
+  --card: var(--tg-theme-section-bg-color, var(--tg-theme-secondary-bg-color, #fffaf0));
+  --line: var(--tg-theme-section-separator-color, rgba(42, 33, 22, 0.14));
+  --head: var(--tg-theme-section-header-text-color, #8a5a3c);
+  --accent: var(--tg-theme-accent-text-color, #b5651d);
+  --ink: #2a2116; --sand: #f4cb7e; --paper: #fffaf0;
+  --pad: 16px;
+  --safe-top: calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px));
+  --safe-bottom: calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px));
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.tg) { --bg: #17140f; --text: #efe6d6; --hint: #a3957f; --card: #221d16;
+    --line: rgba(239, 230, 214, 0.12); --head: #d9a978; --accent: #f0a35a; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%; overflow-x: hidden;
+}
+main {
+  max-width: 560px; margin: 0 auto;
+  padding: var(--safe-top) 0 calc(var(--safe-bottom) + 28px);
+  display: grid; gap: 18px;
+}
+.den-wait, .den-stop { padding: 40vh var(--pad) 0; text-align: center; color: var(--hint); }
+.den-stop h1 { font-size: 18px; color: var(--text); margin: 16px 0 6px; }
+.den-stop .den-portrait { width: 88px; height: 88px; }
+
+/* The header: savanna strip, framed pixel portrait, name. */
+.den-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sand); color: var(--ink); }
+.den-strip { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+.den-hero-body { display: flex; align-items: flex-end; gap: 14px; padding: 22px var(--pad) 16px; min-height: 168px; }
+.den-frame { margin: 0; flex: none; padding: 5px; background: #3f4a2e; box-shadow: 5px 5px 0 var(--ink); }
+.den-portrait { display: block; width: 96px; height: 96px; background: #edb365; image-rendering: pixelated; }
+.den-lids { opacity: 0; animation: den-blink 6s steps(1) infinite; }
+@keyframes den-blink { 0%, 95% { opacity: 0; } 96%, 98% { opacity: 1; } 99% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .den-lids { animation: none; } }
+.den-id { min-width: 0; padding-bottom: 4px; }
+.den-name { margin: 0; font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.den-handle, .den-made { margin: 4px 0 0; font-size: 13px; }
+.den-made { color: #5a4127; }
+
+/* Yeena talks to whoever opened the den. The one loud element below the header. */
+.den-you { padding: 0 var(--pad); }
+.den-bubble {
+  position: relative; margin: 6px 0 0; padding: 14px 16px; background: var(--paper); color: var(--ink);
+  border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+}
+.den-bubble::before {
+  content: ""; position: absolute; left: 22px; top: -12px; width: 9px; height: 9px;
+  background: var(--ink); box-shadow: 6px -6px 0 var(--ink);
+}
+.den-bubble p { margin: 0; overflow-wrap: anywhere; }
+.den-bubble .den-greet { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.den-bubble .den-small { margin-top: 8px; font-size: 13px; color: #6b4a2f; }
+
+/* Today's tallies: three equal tiles. */
+.den-tallies { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 var(--pad); }
+.den-tally { padding: 10px; background: var(--card); border-radius: 10px; min-width: 0; }
+.den-tally strong { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.den-tally span { font-size: 12px; color: var(--hint); }
+
+/* Sections. */
+.den-section { margin: 0 var(--pad); padding: 14px; background: var(--card); border-radius: 12px; }
+.den-section h2 { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--head); }
+.den-note { margin: 8px 0 0; font-size: 12px; color: var(--hint); }
+
+.den-hours-bars { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 84px; }
+.den-hours-bars span { background: color-mix(in srgb, var(--accent) 45%, transparent); border-radius: 2px 2px 0 0; min-height: 3px; }
+.den-hours-bars span.peak { background: var(--accent); }
+.den-hours-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--hint); margin-top: 4px; }
+
+.den-levels { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; margin: 0; }
+.den-levels dt { font-size: 13px; }
+.den-levels dd { margin: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.den-levels .den-count { font-variant-numeric: tabular-nums; color: var(--hint); font-size: 13px; text-align: right; }
+.pip { width: 9px; height: 9px; background: var(--lvl); }
+.lvl-dangerous { --lvl: #b3261e; } .lvl-wary { --lvl: #d97a1f; } .lvl-stranger { --lvl: #a8a29a; }
+.lvl-acquaintance { --lvl: #d9a441; } .lvl-friend { --lvl: #7f9a3a; } .lvl-trusted { --lvl: #3f6e2e; }
+
+.den-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; }
+.den-numbers dt { font-size: 12px; color: var(--hint); }
+.den-numbers dd { margin: 2px 0 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.den-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.den-facts li { padding-left: 16px; position: relative; }
+.den-facts li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; background: var(--accent); }
+
+.den-foot { text-align: center; font-size: 12px; color: var(--hint); margin: 4px var(--pad) 0; }

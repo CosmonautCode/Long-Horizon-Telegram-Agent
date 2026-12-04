@@ -1,0 +1,19 @@
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+app/models/*.gguf
+app/llm/engine/models/*.gguf
+app/data/*.db
+app/data/*.sqlite3
+app/data/
+*.db-wal
+*.db-shm
+app/llm/agent/**/*.db
+app/memory_service/data/
+server_*.txt
+Agents.md
+
+# Internal planning docs
+docs/plans/

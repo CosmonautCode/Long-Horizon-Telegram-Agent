@@ -1,0 +1,117 @@
+/* Overview den. The pixel header is the one loud element; everything else stays quiet. */
+.den {
+  display: grid; gap: 28px 36px; align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+}
+.den-hero { grid-column: 1 / -1; }
+.den-main { display: grid; gap: 28px; min-width: 0; }
+.den-hero {
+  position: relative; overflow: hidden; border-radius: 4px; min-height: 230px;
+  background: #f4cb7e; color: #2a2116; isolation: isolate;
+}
+.den-strip { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated; }
+.den-hero-body { display: flex; align-items: flex-end; gap: 22px; padding: 26px 28px 22px; min-height: 230px; }
+.den-frame { margin: 0; flex: none; padding: 6px; background: #3f4a2e; box-shadow: 6px 6px 0 #2a2116; }
+.den-portrait { display: block; width: 144px; height: 144px; background: #edb365; image-rendering: pixelated; }
+.den-lids { opacity: 0; animation: den-blink 6s steps(1) infinite; }
+@keyframes den-blink { 0%, 95% { opacity: 0; } 96%, 98% { opacity: 1; } 99% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .den-lids { animation: none; } }
+.den-id { padding-bottom: 6px; min-width: 0; }
+
+/* The right side of the header: what he said last, and today's tally. */
+.den-say { margin-left: auto; display: grid; gap: 12px; width: min(420px, 100%); }
+.den-bubble {
+  position: relative; margin: 0; padding: 12px 16px; background: #fffaf0; color: #2a2116;
+  border: 3px solid #2a2116; box-shadow: 5px 5px 0 #2a2116;
+}
+.den-bubble::after {
+  content: ""; position: absolute; left: -12px; bottom: 12px; width: 9px; height: 9px;
+  background: #2a2116; box-shadow: -6px 6px 0 #2a2116;
+}
+.den-bubble p { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.den-bubble footer { margin-top: 6px; font-size: 12px; color: #6b4a2f; }
+.den-tallies { display: flex; gap: 10px; }
+.den-tally {
+  flex: 1; padding: 8px 10px; background: rgba(255, 250, 240, 0.82); color: #2a2116;
+  border: 2px solid #2a2116;
+}
+.den-tally strong { display: block; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.den-tally span { font-size: 12px; }
+
+/* The board on the right. */
+.den-board { display: grid; gap: 26px; min-width: 0; }
+.den-block h2 { font-size: 16px; margin: 0 0 10px; }
+.den-hours { margin: 0; }
+.den-hours-bars { display: flex; align-items: flex-end; gap: 3px; height: 96px; border-bottom: 2px solid var(--text); }
+.den-hours-bars span { flex: 1; background: #d9a441; min-height: 3px; }
+.den-hours-bars span.peak { background: #6b4a2f; }
+.den-hours-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.den-talkers { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.den-talkers li { display: grid; grid-template-columns: minmax(70px, 34%) 1fr auto; gap: 10px; align-items: center; }
+.den-talker-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.den-talker-bar { height: 10px; background: var(--panel-2); }
+.den-talker-bar span { display: block; height: 100%; background: #c9a06a; }
+.den-talker-n { font-variant-numeric: tabular-nums; color: var(--muted); }
+.den-levels { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; align-items: center; }
+.den-levels dt { color: var(--muted); font-size: 13px; }
+.den-levels dd { margin: 0; display: flex; flex-wrap: wrap; gap: 3px; }
+.den-levels .pip { width: 12px; height: 12px; background: var(--lvl); }
+.den-diary { margin: 0; }
+.den-diary blockquote { margin: 0; padding-left: 12px; border-left: 4px solid #d9a441; font-size: 15px; }
+.den-diary figcaption { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.den-name { font-size: clamp(40px, 6vw, 64px); line-height: 1; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+.den-handle { margin: 6px 0 0; font-size: 16px; font-weight: 600; }
+.den-line { margin: 10px 0 0; font-size: 15px; max-width: 46ch; }
+.den-section h2 { font-size: 18px; margin: 0 0 12px; }
+
+.den-plates { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.den-plate {
+  display: block; padding: 14px 16px 14px 18px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-left: 6px solid var(--lvl, var(--line)); border-radius: 4px;
+}
+.den-plate:hover { text-decoration: none; border-color: var(--lvl, var(--line)); }
+.den-plate:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.den-plate p { margin: 0; }
+.den-role { color: var(--muted); font-size: 13px; }
+.den-who { font-size: 22px; font-weight: 750; margin-top: 2px !important; }
+.den-detail { font-variant-numeric: tabular-nums; margin-top: 4px !important; }
+.den-opinion { color: var(--muted); margin-top: 8px !important; max-width: 40ch; }
+.lvl-dangerous { --lvl: #b3261e; } .lvl-wary { --lvl: #d97a1f; } .lvl-stranger { --lvl: #a8a29a; }
+.lvl-acquaintance { --lvl: #d9a441; } .lvl-friend { --lvl: #7f9a3a; } .lvl-trusted { --lvl: #3f6e2e; }
+
+.den-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 28px; margin: 0; }
+.den-numbers > div { border-top: 2px solid var(--text); padding-top: 10px; }
+.den-numbers .den-wide { grid-column: 1 / -1; }
+.den-numbers dt { color: var(--muted); font-size: 13px; }
+.den-numbers dd { margin: 2px 0 0; font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.den-numbers p { margin: 2px 0 0; }
+.den-trust { margin-top: 12px; max-width: 720px; }
+.den-bar { position: relative; display: flex; height: 14px; }
+.den-bar .seg { background: var(--lvl); }
+.den-marker {
+  position: absolute; top: -7px; width: 4px; height: 28px; margin-left: -2px;
+  background: var(--text); box-shadow: 0 0 0 2px var(--bg);
+}
+.den-bar-labels { display: flex; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.den-bar-labels span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 4px; }
+
+.den-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 72ch; }
+.den-facts li { padding-left: 22px; position: relative; font-size: 15px; }
+.den-facts li::before {
+  content: ""; position: absolute; left: 0; top: 0.45em; width: 8px; height: 8px;
+  background: #6b4a2f; box-shadow: 4px 4px 0 #d9a441;
+}
+.den-more { margin: 0; }
+.den-waiting { margin-top: 28px; }
+
+@media (max-width: 1150px) {
+  .den { grid-template-columns: minmax(0, 1fr); }
+  .den-hero-body { flex-wrap: wrap; }
+  .den-say { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .den-hero-body { flex-direction: column; align-items: flex-start; }
+  .den-portrait { width: 112px; height: 112px; }
+}
+.den-made { margin: 2px 0 0; font-size: 13px; color: var(--muted); }

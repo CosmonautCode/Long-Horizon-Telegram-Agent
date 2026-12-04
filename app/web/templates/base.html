@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <style>html { background: #f6f7f9; } @media (prefers-color-scheme: dark) { html { background: #101317; } }</style>
+  <title>{{ title }} - Savana Control Desk</title>
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/chat.css">
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{{ nav }}">
+  <script type="application/json" id="boot">{{ boot | tojson }}</script>
+  {% if nav != "login" %}
+  <header class="topbar">
+    <a class="brand" href="/">Savana Control Desk</a>
+    <div class="status" id="status">
+      <span class="chip" id="st-model" title="Model provider">model …</span>
+      <span class="chip" id="st-telegram" title="Telegram">telegram …</span>
+      <span class="chip" id="st-turns" title="Replies being written">0 replying</span>
+    </div>
+    <div class="topbar-right">
+      <button class="kill" id="kill-switch" type="button" title="Stop every reply in every chat">Pause bot</button>
+      <span class="live-dot" id="live-dot" title="Live updates"></span>
+    </div>
+  </header>
+  <div class="banner" id="paused-banner" hidden>The bot is paused everywhere. Messages are stored but not answered.</div>
+  <nav class="sidenav" aria-label="Sections">
+    {% for key, label in [("overview","Overview"),("chats","Chats"),("search","Search"),("analytics","Analytics"),("prompts","Prompts"),("composer","Composer"),("tools","Tools"),("users","Users"),("memory","Memory"),("diary","Diary"),("system","System")] %}
+    <a href="/{{ '' if key == 'overview' else key }}" class="{{ 'active' if nav == key else '' }}">{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+  <main class="main {{ 'main-full' if nav == 'login' else '' }}" id="main">
+    {% block page %}{% endblock %}
+  </main>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <dialog id="dialog"><form method="dialog" id="dialog-form"></form></dialog>
+  <script src="/static/vendor/chart.umd.min.js"></script>
+  <script type="module" src="/static/js/pages/{{ nav }}.js"></script>
+</body>
+</html>
